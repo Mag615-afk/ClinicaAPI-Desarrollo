@@ -24,8 +24,14 @@ namespace ClinicaAPI.Controllers
         [HttpPost]
         public IActionResult Post(Paciente paciente)
         {
+            // Asignar la fecha actual automáticamente al momento de registrar
+            paciente.FechaRegistro = DateTime.Now;
+
+            // Agregar el paciente al contexto de BD
             _context.Pacientes.Add(paciente);
+            // Guardar cambios en la base de datos MySQL
             _context.SaveChanges();
+            // Retornar el paciente registrado con código 200 OK
             return Ok(paciente);
         }
     }
